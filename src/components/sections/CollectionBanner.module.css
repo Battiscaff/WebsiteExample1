@@ -1,0 +1,89 @@
+.banner {
+  position: relative;
+  margin-top: 150px;
+  min-height: 480px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  border-block: 1px solid var(--line);
+}
+
+.image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+  filter: brightness(0.4) saturate(0.75) contrast(1.1);
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(11, 10, 10, 0.95) 0%, rgba(11, 10, 10, 0.65) 45%, rgba(11, 10, 10, 0.2) 100%),
+    radial-gradient(ellipse at 70% 40%, rgba(214, 180, 122, 0.18), transparent 55%);
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+  max-width: 620px;
+  padding: 90px 0;
+}
+
+.title {
+  font-family: var(--serif);
+  font-size: clamp(44px, 6vw, 80px);
+  font-weight: 400;
+  line-height: 1.05;
+  margin-bottom: 24px;
+}
+
+.title em {
+  font-style: italic;
+  color: var(--gold-soft);
+}
+
+.text {
+  font-size: 14px;
+  line-height: 1.9;
+  color: var(--ink-muted);
+  max-width: 480px;
+  margin-bottom: 36px;
+}
+
+.decor {
+  position: absolute;
+  right: 8%;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  width: 220px;
+  height: 220px;
+  border: 1px solid rgba(214, 180, 122, 0.28);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.decor::before,
+.decor::after {
+  content: '';
+  position: absolute;
+  inset: 18px;
+  border: 1px solid rgba(214, 180, 122, 0.16);
+  border-radius: 50%;
+}
+
+.decor::after {
+  inset: 40px;
+  border-color: rgba(214, 180, 122, 0.1);
+}
+
+@media (max-width: 768px) {
+  .banner { min-height: 440px; }
+  .content { padding: 70px 0; }
+  .decor { display: none; }
+  .image { object-position: 65% center; }
+}
